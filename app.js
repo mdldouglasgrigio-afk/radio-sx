@@ -72,11 +72,12 @@ function pintaPlayer() {
   const ativo = estado === 'tocando' || estado === 'conectando';
   document.body.classList.toggle('tocando', estado === 'tocando');
   document.body.classList.toggle('conectando', estado === 'conectando');
+  document.body.classList.toggle('com-erro', estado === 'erro');
   $$('[data-ico]').forEach(e => e.setAttribute('d', ativo ? ICONE.pausa : ICONE.play));
   const acao = ativo ? 'Pausar' : estado === 'erro' ? 'Tentar de novo' : 'Ouvir ao vivo';
   $$('[data-rotulo]').forEach(e => { e.textContent = estado === 'conectando' ? 'Conectando...' : acao; });
   $('.player [data-play]').setAttribute('aria-label', acao);
-  $('[data-estado]').textContent = { parado: 'Ao vivo, 24 horas', conectando: 'Conectando...', tocando: 'Tocando ao vivo', erro: 'Não foi possível conectar. Tentar de novo' }[estado];
+  $('[data-estado]').textContent = { parado: 'Ao vivo, 24h', conectando: 'Conectando...', tocando: 'Tocando ao vivo', erro: 'Não foi possível conectar. Tentar de novo' }[estado];
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = estado === 'tocando' ? 'playing' : estado === 'parado' ? 'none' : 'paused';
 }
 function solta() { audio.pause(); audio.removeAttribute('src'); audio.load(); }
