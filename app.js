@@ -206,6 +206,7 @@ async function vai(destino, voltar) {
 document.addEventListener('click', e => {
   if (e.target.closest('[data-play]')) { estado === 'tocando' || estado === 'conectando' ? para() : toca(); return; }
   const a = e.target.closest('a[href]');
+  if (a?.matches('[data-live]') && (estado === 'tocando' || estado === 'conectando')) para(); // não mistura a rádio com o som da live
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.origin !== location.origin) return;
   if (a.getAttribute('href').startsWith('#')) return;
   e.preventDefault();
