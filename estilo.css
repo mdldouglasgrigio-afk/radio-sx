@@ -116,12 +116,15 @@ img{display:block;max-width:100%;height:auto}
 /* lives */
 .faixa>h2+.lead{margin-top:14px}
 .lives{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;margin-top:28px}
-.live{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(18px,2.4vw,32px);padding:clamp(20px,2.6vw,36px);border-radius:28px;border:2px solid transparent;background:linear-gradient(var(--chapa),var(--chapa)) padding-box,var(--luz) border-box;text-decoration:none}
-.live img{width:clamp(84px,9vw,124px);border-radius:50%}
-.live-texto{flex:1;min-width:0}
-.live b{display:block;font:600 clamp(20px,2.1vw,32px)/1.2 Unbounded,sans-serif}
-.live-texto span{color:var(--suave)}
-.live .btn{width:100%;transition:transform .2s}
+.live{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(16px,2.2vw,32px);padding:clamp(18px,2.2vw,32px);border-radius:28px;border:2px solid transparent;background:linear-gradient(var(--chapa),var(--chapa)) padding-box,var(--luz) border-box;text-decoration:none}
+.live img{width:clamp(128px,15.5vw,220px);border-radius:50%}
+/* o segundo box é espelhado: selo à direita */
+.live:nth-child(even){grid-template-columns:minmax(0,1fr) auto}
+.live:nth-child(even) img{order:2}
+.live-lado{display:grid;gap:clamp(16px,1.8vw,26px)}
+.live b{display:block;font:600 clamp(18px,1.9vw,28px)/1.2 Unbounded,sans-serif;text-wrap:balance}
+.live-texto span{display:block;margin-top:6px;color:var(--suave);line-height:1.4}
+.live .btn{width:100%;padding:0 16px;transition:transform .2s}
 .live:hover .btn{transform:scale(1.02)}
 
 /* páginas internas */
