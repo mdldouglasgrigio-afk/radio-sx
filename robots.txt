@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mdldouglasgrigio-afk.github.io/radio-sx/sitemap.xml
