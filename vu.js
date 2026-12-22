@@ -71,9 +71,5 @@ window.Som = (() => {
     if (mexeu) quadro = requestAnimationFrame(passo);
   }
 
-  // os pequenos, no player, somem quando os grandes do rodapé estão na tela
-  const grandes = document.querySelector('.pe .vus');
-  new IntersectionObserver(([e]) => document.querySelector('.player').classList.toggle('sem-vu', e.isIntersecting), { rootMargin: '0px 0px -76px', threshold: .4 }).observe(grandes);
-
   return { prepara, liga, desliga, get nivel() { return nivel; }, get real() { return canais.length > 0; } };
 })();

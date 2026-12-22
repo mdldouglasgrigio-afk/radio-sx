@@ -188,15 +188,12 @@ textarea{resize:vertical}
 .vu .placa{font-size:8px;font-weight:700;letter-spacing:.08em;fill:#77736c}
 .led{fill:#4a1408}
 .led.acesa{fill:#ff4a1c;filter:drop-shadow(0 0 4px #ff4a1c)}
-.pe .vus{flex:0 0 100%;justify-content:center;gap:16px}
-.pe .vu{max-width:400px}
-.mini{gap:6px;transition:opacity .2s}
-.mini .vu{width:88px}
+.mini{gap:8px}
+.mini .vu{width:100px}
 .mini .fino{display:none}
 .mini .ponteiro path{stroke-width:4}
-.sem-vu .mini{opacity:0}
-@media(max-width:760px){.pe .vus{gap:8px}.mini .vu{width:62px}}
-.pe>div:not(.vus){display:flex;align-items:center;gap:22px}
+@media(max-width:760px){.mini{gap:6px}.mini .vu{width:66px}}
+.pe>div{display:flex;align-items:center;gap:22px}
 .pe img{width:120px}
 .pe nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .pe nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;text-decoration:none}
