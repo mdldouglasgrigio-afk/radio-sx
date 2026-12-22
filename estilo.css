@@ -107,11 +107,8 @@ img{display:block;max-width:100%;height:auto}
 .pedido{background:var(--luz);color:#000;border-radius:28px 0 0 28px}
 .anuncie{background:var(--chapa);border-radius:0 28px 28px 0}
 .anuncie p{color:var(--suave)}
-.dupla .eventos{grid-column:1/-1;margin-top:20px;border-radius:28px;background:linear-gradient(90deg,#0b0610 22%,#0b0610d9 48%,#0b061030),url(microfone.webp) 100% 88%/cover}
-.eventos h2{max-width:18ch}
-.eventos p{color:#dcd7e4}
-@media(max-width:860px){.dupla .eventos{padding-top:220px;background:linear-gradient(#0b061000 40px,#0b0610 250px),url(microfone.webp) 88% -170px/auto 430px no-repeat,#0b0610}}
-@media(max-width:860px){.dupla{grid-template-columns:1fr}.pedido{border-radius:28px 28px 0 0}.anuncie{border-radius:0 0 28px 28px}}
+.dupla .evento{margin-top:20px}
+@media(max-width:860px){.dupla{grid-template-columns:1fr}.pedido{border-radius:28px 28px 0 0}.anuncie{border-radius:0 0 28px 28px}.dupla .anuncie.evento{margin-top:0}}
 
 /* lives */
 .faixa>h2+.lead{margin-top:14px}
