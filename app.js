@@ -124,6 +124,7 @@ const EXEMPLO = {
   pedido: 'Qual música você quer ouvir? Para quem é?',
   recado: 'Para quem é o recado? O que a gente fala no ar?',
   anuncio: 'Conte sobre a sua marca e o que você quer divulgar.',
+  evento: 'Qual é a data, a cidade e o tipo de evento?',
 };
 function preparaForm() {
   const f = $('#contato');
