@@ -130,11 +130,20 @@ img{display:block;max-width:100%;height:auto}
 .valores dt{font:600 20px/1.3 Unbounded,sans-serif}
 .valores dd{margin:10px 0 0;color:var(--suave)}
 @media(max-width:860px){.valores{grid-template-columns:1fr;margin-top:44px}}
-.djs{list-style:none;margin:28px 0 0;padding:0}
-.djs a{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;padding:22px 0;border-block:1px solid var(--linha);text-decoration:none}
-.djs b{font:600 clamp(20px,2.4vw,32px) Unbounded,sans-serif}
-.djs a:hover b{color:var(--laranja)}
-.djs span{color:var(--suave)}
+.djs{display:flex;flex-wrap:wrap;gap:28px clamp(28px,6vw,96px);list-style:none;margin:32px 0 0;padding:0}
+.djs li{display:flex;flex-direction:column;gap:6px}
+.selo-dj{display:flex;align-items:center;gap:22px;border-radius:99px;text-decoration:none}
+.selo-dj img{width:clamp(112px,13vw,168px);border-radius:50%;box-shadow:0 0 0 2px #b8862f,0 0 34px #ffb84530;transition:transform .2s,box-shadow .2s}
+.selo-dj:hover img{transform:scale(1.05);box-shadow:0 0 0 3px #ffc95c,0 0 44px #ffb84570}
+.selo-dj:active img{transform:scale(.97)}
+.selo-dj b{display:block;font:600 clamp(19px,1.8vw,26px)/1.25 Unbounded,sans-serif}
+.selo-dj span span{color:var(--suave);text-decoration:underline;text-underline-offset:5px}
+.selo-dj:hover span span{color:var(--texto)}
+.contato .sub{font-size:22px;margin-top:48px}
+.contato .djs{gap:24px 32px;margin-top:22px}
+.contato .selo-dj{gap:16px}
+.contato .selo-dj img{width:96px}
+.contato .selo-dj b{font-size:18px}
 
 .contato{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(32px,6vw,96px);align-items:start}
 form{display:grid;gap:20px}
@@ -193,4 +202,4 @@ textarea{resize:vertical}
 @media(max-width:760px){.volume{display:none}}
 .conectando .bola{animation:pulsa 1s ease-in-out infinite alternate}
 @keyframes pulsa{to{opacity:.5}}
-@media(prefers-reduced-motion:reduce){.conectando .bola{animation:none}.ouvir .bola{transition:none}}
+@media(prefers-reduced-motion:reduce){.conectando .bola{animation:none}.ouvir .bola,.selo-dj img{transition:none}}
