@@ -51,7 +51,7 @@ function pintaGrade() {
 /* ---------- player ---------- */
 const audio = $('audio');
 const ICONE = { play: 'M8 5l11 7-11 7z', pausa: 'M6 5h4v14H6zM14 5h4v14h-4z' };
-let estado = 'parado', limite;
+let estado = 'parado';
 
 function midia(p) {
   if (!('mediaSession' in navigator) || !window.MediaMetadata) return;
@@ -63,8 +63,6 @@ function midia(p) {
 
 function muda(novo) {
   estado = novo;
-  clearTimeout(limite);
-  if (novo === 'conectando') limite = setTimeout(falhou, 20000);
   if (novo === 'tocando') Som.liga(audio); else Som.desliga();
   pintaPlayer();
 }
@@ -82,22 +80,36 @@ function pintaPlayer() {
 }
 function solta() { audio.pause(); audio.removeAttribute('src'); audio.load(); }
 function falhou() { if (estado === 'parado' || estado === 'erro') return; muda('erro'); solta(); }
-let semLeitura = false;
-function toca() {
+let semLeitura = false, tentativas = 0, abriu = false, ultimo = 0, andou = 0;
+function toca() { tentativas = 0; Som.prepara(); conecta(); }
+function conecta() {
   muda('conectando');
-  Som.prepara();
+  abriu = false; ultimo = 0; andou = performance.now();
   // permite ler o som para os medidores; se o servidor recusar, toca sem a leitura
   if (semLeitura) audio.removeAttribute('crossorigin'); else audio.crossOrigin = 'anonymous';
   audio.src = D.streaming; // recarrega para voltar sempre ao vivo, sem atraso
   audio.play().catch(e => { if (e.name === 'NotAllowedError') falhou(); }); // os outros erros chegam no evento 'error'
 }
+// Às vezes o servidor abre a conexão e o som não anda. Só vale "tocando" se o tempo avança; se travar, reconecta.
+function vigia() {
+  if (estado !== 'conectando' && estado !== 'tocando') return;
+  const agora = performance.now();
+  if (audio.currentTime > ultimo + .05) {
+    ultimo = audio.currentTime; andou = agora;
+    if (ultimo > 20) tentativas = 0;
+    if (estado === 'conectando') muda('tocando');
+  } else if (agora - andou > (estado === 'tocando' ? 8000 : abriu ? 3500 : 12000)) {
+    if (++tentativas > 3) falhou(); else conecta();
+  }
+}
+setInterval(vigia, 250);
 function para() { muda('parado'); solta(); }
 
 audio.volume = 0.9;
-audio.addEventListener('playing', () => { if (estado === 'conectando') muda('tocando'); });
+audio.addEventListener('playing', () => { if (!abriu) { abriu = true; andou = performance.now(); } });
 audio.addEventListener('waiting', () => { if (estado === 'tocando') muda('conectando'); });
 audio.addEventListener('error', () => {
-  if (estado === 'conectando' && !semLeitura) { semLeitura = true; toca(); } else falhou();
+  if (estado === 'conectando' && !semLeitura) { semLeitura = true; conecta(); } else falhou();
 });
 audio.addEventListener('ended', falhou);
 audio.addEventListener('pause', () => { if (estado === 'tocando') para(); }); // pausa vinda do sistema
